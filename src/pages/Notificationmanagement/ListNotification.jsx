@@ -4,7 +4,7 @@ import DataTable from "react-data-table-component";
 import { useNavigate } from "react-router-dom";
 import CustomLoader from "../../components/CustomLoader";
 import errorHandler from "../../utils/errorHandler";
-import NotificationServices from "../../services/notificationservies";
+import NotificationServices from "../../services/notificationservices";
 import { toast } from "react-toastify";
 
 export default function ListNotification() {
@@ -55,8 +55,8 @@ export default function ListNotification() {
       const res = await NotificationServices.updateStatus({ id, ...updatedStatus });
       if (res?.status === 200) {
         toast.success(res?.data?.message, { toastId: "success" });
-        setData(prevData => 
-          prevData.map(item => 
+        setData(prevData =>
+          prevData.map(item =>
             item.field === field ? { ...item, isActive: updatedStatus[field] } : item
           )
         );

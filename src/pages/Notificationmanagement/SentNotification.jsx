@@ -28,7 +28,7 @@ import * as Yup from "yup"; // Import Yup
 import { Formik, Form } from "formik";
 import { toast } from "react-toastify";
 import userService from "../../services/usersService";
-import NotificationServices from "../../services/notificationservies";
+import NotificationServices from "../../services/notificationservices";
 import errorHandler from "../../utils/errorHandler";
 import CardLayout from "../../layouts/CardLayout";
 import FieldErrorMessage from "../../components/FieldErrorMessage";
@@ -68,18 +68,18 @@ const SentNotification = () => {
       try {
         setLoading(true);
         const response = await userService.getAll();
-       
+
 
         const filteredUsers =
           response?.data?.data?.result?.filter(
             (user) =>
               user.name &&
-              (user.email || user.phone )&&
+              (user.email || user.phone) &&
               user.is_verified === true &&
               user.is_name_setup === true
           ) || [];
 
-        
+
         setUsers(filteredUsers);
       } catch (error) {
         errorHandler(error);
@@ -117,7 +117,7 @@ const SentNotification = () => {
     }
   };
 
- 
+
 
   return (
     <Box>
@@ -613,45 +613,45 @@ const SentNotification = () => {
                             </Typography>
 
                             <Box sx={{ display: "flex", justifyContent: "flex-end", mb: 2 }}>
-                            <Button
-                              size="medium"
-                              variant="contained"
-                              sx={{
-                                borderRadius: 2,
-                                backgroundColor: '#fef6ec',
-                                color: '#92400e',
-                                boxShadow: '0 4px 14px rgba(254, 246, 236, 0.4)',
-                                textTransform: "none",
-                                fontWeight: 600,
-                                px: 3,
-                                py: 1.5,
-                                "&:hover": {
-                                  backgroundColor: '#fde68a',
+                              <Button
+                                size="medium"
+                                variant="contained"
+                                sx={{
+                                  borderRadius: 2,
+                                  backgroundColor: '#fef6ec',
                                   color: '#92400e',
-                                  boxShadow: '0 6px 20px rgba(254, 246, 236, 0.6)',
-                                  transform: 'translateY(-1px)'
-                                },
-                                transition: 'all 0.3s ease'
-                              }}
-                              onClick={() => {
-                                const isAllSelected =
-                                  values.user_ids.length === users.length &&
-                                  users.length > 0;
-                                setFieldValue(
-                                  "user_ids",
-                                  isAllSelected ? [] : users.map((user) => user.id)
-                                );
-                              }}
-                            >
-                              {values.user_ids.length === users.length &&
-                                users.length > 0
-                                ? "Clear All"
-                                : "Select All"}
-                            </Button>
-                          </Box>
+                                  boxShadow: '0 4px 14px rgba(254, 246, 236, 0.4)',
+                                  textTransform: "none",
+                                  fontWeight: 600,
+                                  px: 3,
+                                  py: 1.5,
+                                  "&:hover": {
+                                    backgroundColor: '#fde68a',
+                                    color: '#92400e',
+                                    boxShadow: '0 6px 20px rgba(254, 246, 236, 0.6)',
+                                    transform: 'translateY(-1px)'
+                                  },
+                                  transition: 'all 0.3s ease'
+                                }}
+                                onClick={() => {
+                                  const isAllSelected =
+                                    values.user_ids.length === users.length &&
+                                    users.length > 0;
+                                  setFieldValue(
+                                    "user_ids",
+                                    isAllSelected ? [] : users.map((user) => user.id)
+                                  );
+                                }}
+                              >
+                                {values.user_ids.length === users.length &&
+                                  users.length > 0
+                                  ? "Clear All"
+                                  : "Select All"}
+                              </Button>
+                            </Box>
                           </Box>
                         </FormControl>
-                        
+
                       </Grid>
 
                       {/* Submit Button */}
