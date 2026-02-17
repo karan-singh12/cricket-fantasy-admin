@@ -1,0 +1,328 @@
+import React, { useEffect, useState } from "react";
+import { Grid, Card, Typography, CardHeader, CardContent, Stack, Button, Box, Divider, Chip, Avatar, Paper, useTheme, useMediaQuery, Skeleton, IconButton, Tooltip } from "@mui/material";
+import { useNavigate, useParams } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
+import errorHandler from "../../utils/errorHandler";
+import CardLayout from "../../layouts/CardLayout";
+import subadminservice from "../../services/subadminservice";
+import { capitalize } from "../../utils/helpers";
+import { alpha } from "@mui/material/styles";
+import { 
+  Edit as EditIcon,
+  ArrowBack as ArrowBackIcon,
+  Person as PersonIcon,
+  Email as EmailIcon,
+  Visibility as VisibilityIcon,
+  Badge as BadgeIcon
+} from "@mui/icons-material";
+
+const ViewSubadmin = () => {
+  const { id } = useParams();
+  const [subadminView, setSubadminView] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        setLoading(true);
+        const response = await subadminservice.getById({ id });
+        setSubadminView(response.data.data);
+      } catch (error) {
+        errorHandler(error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, [id]);
+
+  const handleEdit = () => {
+    navigate(`/sub-admin/edit/${id}`);
+  };
+
+  const handleBack = () => {
+    navigate("/sub-admin");
+  };
+
+  if (loading) {
+    return (
+      <Box sx={{ p: 3 }}>
+        <CardLayout>
+          <Card sx={{ borderRadius: 3, p: 3 }}>
+            <Stack spacing={3}>
+              <Skeleton variant="rectangular" height={60} />
+              <Skeleton variant="rectangular" height={200} />
+              <Grid container spacing={3}>
+                {[1, 2, 3, 4].map((item) => (
+                  <Grid item xs={12} md={6} key={item}>
+                    <Skeleton variant="text" height={40} />
+                    <Skeleton variant="text" height={30} />
+                  </Grid>
+                ))}
+              </Grid>
+            </Stack>
+          </Card>
+        </CardLayout>
+      </Box>
+    );
+  }
+
+  return (
+    <Box sx={{ p: 3 }}>
+      <Helmet>
+        <title>View Sub Admin | MyBest11 Admin</title>
+      </Helmet>
+      
+      <CardLayout>
+        <Card
+          sx={{
+            borderRadius: 3,
+            backgroundColor: theme.palette.background.paper,
+            boxShadow: theme.shadows[4],
+            overflow: 'hidden',
+            border: `1px solid ${theme.palette.divider}`,
+          }}
+        >
+          {/* Header Section */}
+          <CardHeader
+            title={
+              <Stack direction="row" spacing={2} alignItems="center">
+                <Box
+                  sx={{
+                    width: 48,
+                    height: 48,
+                    borderRadius: 2,
+                    backgroundColor: alpha(theme.palette.primary.main, 0.1),
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    color: theme.palette.primary.main,
+                  }}
+                >
+                  <PersonIcon sx={{ fontSize: 24 }} />
+                </Box>
+                <Box>
+                  <Typography variant="h4" fontWeight={700} color="text.primary">
+                    Sub Admin Details
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+                    View and manage sub admin information
+                  </Typography>
+                </Box>
+              </Stack>
+            }
+            action={
+              <Stack direction="row" spacing={2}>
+                <Button
+                  variant="outlined"
+                  startIcon={<ArrowBackIcon />}
+                  sx={{
+                    borderColor: theme.palette.divider,
+                    color: theme.palette.text.secondary,
+                    px: 3,
+                    py: 1.5,
+                    borderRadius: 2,
+                    fontWeight: 600,
+                    "&:hover": {
+                      borderColor: theme.palette.text.secondary,
+                      backgroundColor: alpha(theme.palette.text.secondary, 0.04),
+                    },
+                  }}
+                  onClick={handleBack}
+                >
+                  Back to Sub Admins
+                </Button>
+                <Button
+                  variant="contained"
+                  startIcon={<EditIcon />}
+                  sx={{
+                    backgroundColor: "#D78F03",
+                    color: "white",
+                    px: 3,
+                    py: 1.5,
+                    borderRadius: 2,
+                    fontWeight: 600,
+                    boxShadow: theme.shadows[2],
+                    "&:hover": {
+                      backgroundColor: "#B87300",
+                      boxShadow: theme.shadows[4],
+                      transform: "translateY(-1px)",
+                    },
+                    transition: "all 0.2s ease-in-out",
+                  }}
+                  onClick={handleEdit}
+                >
+                  Edit Sub Admin
+                </Button>
+              </Stack>
+            }
+            sx={{
+              backgroundColor: theme.palette.background.default,
+              borderBottom: `1px solid ${theme.palette.divider}`,
+              pb: 3,
+              pt: 3
+            }}
+          />
+
+          <CardContent sx={{ p: 0 }}>
+            <Box sx={{ p: 3 }}>
+
+              {/* Sub Admin Information Section */}
+              <Paper
+                elevation={0}
+                sx={{
+                  p: 3,
+                  backgroundColor: theme.palette.background.paper,
+                  border: `1px solid ${theme.palette.divider}`,
+                  borderRadius: 3,
+                }}
+              >
+                <Stack spacing={3}>
+                  <Box>
+                    <Typography variant="h6" fontWeight={600} color="text.primary" gutterBottom>
+                      Personal Information
+                    </Typography>
+                    <Typography variant="body2" color="text.secondary">
+                      Basic sub admin details and contact information
+                    </Typography>
+                  </Box>
+                  
+                  <Divider />
+                  
+                  <Grid container spacing={3}>
+                    <Grid item xs={12} md={6}>
+                      <Box sx={{ p: 2, backgroundColor: alpha(theme.palette.primary.main, 0.02), borderRadius: 2 }}>
+                        <Stack direction="row" spacing={2} alignItems="center">
+                          <Box
+                            sx={{
+                              width: 40,
+                              height: 40,
+                              borderRadius: 2,
+                              backgroundColor: alpha(theme.palette.primary.main, 0.1),
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              color: theme.palette.primary.main,
+                            }}
+                          >
+                            <PersonIcon />
+                          </Box>
+                          <Box sx={{ flex: 1 }}>
+                            <Typography variant="body2" color="text.secondary" gutterBottom>
+                              Full Name
+                            </Typography>
+                            <Typography variant="h6" fontWeight={600} color="text.primary">
+                              {capitalize(subadminView?.name || "N/A")}
+                            </Typography>
+                          </Box>
+                        </Stack>
+                      </Box>
+                    </Grid>
+
+                    <Grid item xs={12} md={6}>
+                      <Box sx={{ p: 2, backgroundColor: alpha(theme.palette.info.main, 0.02), borderRadius: 2 }}>
+                        <Stack direction="row" spacing={2} alignItems="center">
+                          <Box
+                            sx={{
+                              width: 40,
+                              height: 40,
+                              borderRadius: 2,
+                              backgroundColor: alpha(theme.palette.info.main, 0.1),
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              color: theme.palette.info.main,
+                            }}
+                          >
+                            <EmailIcon />
+                          </Box>
+                          <Box sx={{ flex: 1 }}>
+                            <Typography variant="body2" color="text.secondary" gutterBottom>
+                              Email Address
+                            </Typography>
+                            <Typography variant="h6" fontWeight={600} color="text.primary">
+                              {subadminView?.email || "N/A"}
+                            </Typography>
+                          </Box>
+                        </Stack>
+                      </Box>
+                    </Grid>
+
+                    <Grid item xs={12} md={6}>
+                      <Box sx={{ p: 2, backgroundColor: alpha(theme.palette.success.main, 0.02), borderRadius: 2 }}>
+                        <Stack direction="row" spacing={2} alignItems="center">
+                          <Box
+                            sx={{
+                              width: 40,
+                              height: 40,
+                              borderRadius: 2,
+                              backgroundColor: alpha(theme.palette.success.main, 0.1),
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              color: theme.palette.success.main,
+                            }}
+                          >
+                            <BadgeIcon />
+                          </Box>
+                          <Box sx={{ flex: 1 }}>
+                            <Typography variant="body2" color="text.secondary" gutterBottom>
+                              Account Status
+                            </Typography>
+                            <Chip
+                              label={subadminView?.status === 1 ? "Active" : "Inactive"}
+                              color={subadminView?.status === 1 ? "success" : "default"}
+                              variant="outlined"
+                              sx={{
+                                fontWeight: 600,
+                                borderWidth: 2,
+                                backgroundColor: subadminView?.status === 1 
+                                  ? alpha(theme.palette.success.main, 0.1)
+                                  : alpha(theme.palette.grey[500], 0.1),
+                              }}
+                            />
+                          </Box>
+                        </Stack>
+                      </Box>
+                    </Grid>
+                  </Grid>
+                </Stack>
+              </Paper>
+
+              {/* Additional Information Section */}
+              <Paper
+                elevation={0}
+                sx={{
+                  p: 3,
+                  mt: 3,
+                  backgroundColor: alpha(theme.palette.grey[100], 0.5),
+                  border: `1px solid ${theme.palette.divider}`,
+                  borderRadius: 3,
+                }}
+              >
+                <Stack spacing={2}>
+                  <Typography variant="h6" fontWeight={600} color="text.primary">
+                    Account Information
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    This sub admin account was created and is currently managed through the MyBest11 admin panel.
+                    {subadminView?.status === 1 
+                      ? " The account is active and can access the system." 
+                      : " The account is currently inactive and cannot access the system."
+                    }
+                  </Typography>
+                </Stack>
+              </Paper>
+            </Box>
+          </CardContent>
+        </Card>
+      </CardLayout>
+    </Box>
+  );
+};
+
+export default ViewSubadmin;
